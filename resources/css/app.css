@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000;
+  }
+  body {
+    @apply font-sans text-white antialiased min-h-screen;
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #000;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  select, input, button, textarea { @apply font-sans; }
+}
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium transition;
+  }
+  .pill-ghost {
+    @apply pill text-ink-soft hover:bg-ink/5 hover:text-ink;
+  }
+  .pill-active {
+    @apply pill bg-white text-ink shadow-pill;
+  }
+  .btn-dark {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-ink/90;
+  }
+  .btn-light {
+    @apply inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm text-ink border border-ink/10 transition hover:border-ink/30;
+  }
+  .btn-red {
+    @apply inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700 shadow-lg shadow-red-600/30;
+  }
+  .btn-outline-red {
+    @apply inline-flex items-center gap-2 rounded-full bg-transparent px-6 py-3 text-sm font-bold uppercase tracking-wider text-white border border-white/30 transition hover:border-red-500 hover:text-red-500;
+  }
+  .glass {
+    @apply backdrop-blur-md bg-white/55 border border-white/60;
+  }
+  .token {
+    @apply inline-block px-3 py-0.5 rounded-lg font-medium align-baseline;
+  }
+  .token-rose      { @apply token bg-rose/25 text-maroon; }
+  .token-blush    { @apply token bg-blush/40 text-maroon; }
+  .token-champagne { @apply token bg-champagne/50 text-ink; }
+  .corner-dot {
+    @apply absolute h-2 w-2 rounded-full bg-white/30;
+  }
+  .nav-pill {
+    @apply px-4 py-1.5 text-sm rounded-full text-ink-soft hover:text-ink transition;
+  }
+  .nav-pill.active {
+    @apply bg-white text-ink shadow-pill;
+  }
+}
