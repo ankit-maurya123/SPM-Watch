@@ -62,16 +62,27 @@ $navItems = [
 <script type="application/ld+json"><?= $seo['schema'] ?></script>
 <?php endif; ?>
 
-<link rel="icon" href="<?= base_url('favicon.ico') ?>">
+<?php
+  $favV  = @filemtime(FCPATH . 'favicon.svg') ?: 1;
+  $favIV = @filemtime(FCPATH . 'favicon.ico') ?: 1;
+?>
+<link rel="icon" type="image/svg+xml" href="<?= base_url('favicon.svg') ?>?v=<?= $favV ?>">
+<link rel="icon" type="image/x-icon" sizes="32x32" href="<?= base_url('favicon.ico') ?>?v=<?= $favIV ?>">
+<link rel="shortcut icon" href="<?= base_url('favicon.ico') ?>?v=<?= $favIV ?>">
+<link rel="apple-touch-icon" href="<?= base_url('favicon.svg') ?>?v=<?= $favV ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/app.css') ?>">
+<style>
+  html, body { max-width: 100%; overflow-x: clip; }
+  @supports not (overflow-x: clip) { html, body { overflow-x: hidden; } }
+</style>
 </head>
 <body class="bg-black overflow-x-hidden">
 
 <header class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-black/95 via-black/75 to-transparent backdrop-blur-md">
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-5 md:px-8 py-3 md:py-4 flex items-center justify-between gap-3">
+  <div class="relative mx-auto max-w-7xl px-3 sm:px-5 md:px-8 py-3 md:py-4 flex items-center justify-between gap-2 sm:gap-3">
 
     <?= view('partials/logo', ['size' => 'md']) ?>
 
@@ -94,7 +105,7 @@ $navItems = [
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
 
       <!-- CART icon -->
       <a href="<?= base_url('cart') ?>"
@@ -137,7 +148,7 @@ $navItems = [
   </div>
 
   <div id="mobileMenu" class="lg:hidden"
-       style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; width:100vw; height:100vh; height:100dvh; z-index:80;">
+       style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100vh; height:100dvh; z-index:80;">
 
     <aside id="mobileMenuPanel"
            style="position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; background:#000; opacity:0; transform:translateX(100%); transition: opacity .3s ease-out, transform .4s ease-out; overflow-y:auto; -webkit-overflow-scrolling:touch;"
@@ -391,7 +402,7 @@ $navItems = [
       </div>
 
       <!-- Get in Touch -->
-      <div class="col-span-2 lg:col-span-2">
+      <div class="lg:col-span-2">
         <h4 class="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-amber-300 mb-4 md:mb-5">Get in Touch</h4>
         <ul class="space-y-3 text-sm">
           <?php if (!empty($sitePhone)): ?>

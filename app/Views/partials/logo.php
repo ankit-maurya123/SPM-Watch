@@ -85,7 +85,7 @@ $gap  = ['sm' => 'gap-2', 'md' => 'gap-2.5', 'lg' => 'gap-3'][$size] ?? 'gap-2.5
         <span class="bg-gradient-to-r from-red-500 to-amber-400 bg-clip-text text-transparent italic font-medium">Watch</span>
       </span>
       <?php if ($size !== 'sm'): ?>
-        <span class="text-[7px] md:text-[8px] tracking-[0.35em] uppercase font-bold text-white/40 mt-1">Timeless · Bangalore</span>
+        <span class="hidden sm:block text-[7px] md:text-[8px] tracking-[0.35em] uppercase font-bold text-white/40 mt-1">Timeless · Bangalore</span>
       <?php endif; ?>
     </span>
   <?php endif; ?>

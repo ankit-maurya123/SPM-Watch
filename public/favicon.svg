@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="b" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dc2626"/>
+      <stop offset=".5" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="f" cx=".5" cy=".4" r=".6">
+      <stop offset="0" stop-color="#1c1917"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="22" fill="url(#b)"/>
+  <circle cx="24" cy="24" r="18" fill="url(#f)"/>
+  <rect x="23" y="7"  width="2" height="4" rx="1" fill="#fcd34d"/>
+  <rect x="37" y="23" width="4" height="2" rx="1" fill="#fcd34d"/>
+  <rect x="23" y="37" width="2" height="4" rx="1" fill="#fcd34d"/>
+  <rect x="7"  y="23" width="4" height="2" rx="1" fill="#fcd34d"/>
+  <line x1="24" y1="24" x2="16" y2="16" stroke="url(#h)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="32" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="24" y1="24" x2="14" y2="33" stroke="#ef4444" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="2.4" fill="#fbbf24"/>
+  <circle cx="24" cy="24" r="1" fill="#7f1d1d"/>
+</svg>

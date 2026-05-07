@@ -11,7 +11,14 @@ $cssPath  = is_file(FCPATH . 'assets/css/app.css') ? base_url('assets/css/app.cs
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · Page not found · <?= esc($siteName) ?></title>
 <meta name="robots" content="noindex, follow">
-<link rel="icon" href="<?= base_url('favicon.ico') ?>">
+<?php
+  $favV  = @filemtime(FCPATH . 'favicon.svg') ?: 1;
+  $favIV = @filemtime(FCPATH . 'favicon.ico') ?: 1;
+?>
+<link rel="icon" type="image/svg+xml" href="<?= base_url('favicon.svg') ?>?v=<?= $favV ?>">
+<link rel="icon" type="image/x-icon" sizes="32x32" href="<?= base_url('favicon.ico') ?>?v=<?= $favIV ?>">
+<link rel="shortcut icon" href="<?= base_url('favicon.ico') ?>?v=<?= $favIV ?>">
+<link rel="apple-touch-icon" href="<?= base_url('favicon.svg') ?>?v=<?= $favV ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">

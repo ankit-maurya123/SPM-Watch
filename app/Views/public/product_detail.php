@@ -112,15 +112,15 @@
 
         <!-- Add to cart -->
         <?php if ($inStock): ?>
-          <form method="post" action="<?= base_url('cart/add') ?>" class="mt-6 flex items-stretch gap-3">
+          <form method="post" action="<?= base_url('cart/add') ?>" class="mt-6 flex flex-col sm:flex-row sm:items-stretch gap-3">
             <input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>">
-            <div class="flex items-center bg-white/10 ring-1 ring-white/15 rounded-full overflow-hidden">
-              <button type="button" onclick="var i=this.nextElementSibling; if(+i.value>1) i.value=+i.value-1;" class="px-4 py-3 text-white text-lg hover:bg-white/10 transition">−</button>
-              <input type="number" name="qty" value="1" min="1" max="<?= (int) $product['stock'] ?>" class="w-14 text-center bg-transparent text-white font-bold focus:outline-none">
-              <button type="button" onclick="var i=this.previousElementSibling; var m=+i.max; if(+i.value<m) i.value=+i.value+1;" class="px-4 py-3 text-white text-lg hover:bg-white/10 transition">+</button>
+            <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto bg-white/10 ring-1 ring-white/15 rounded-full overflow-hidden">
+              <button type="button" onclick="var i=this.nextElementSibling; if(+i.value>1) i.value=+i.value-1;" class="px-5 sm:px-4 py-3 text-white text-lg hover:bg-white/10 transition">−</button>
+              <input type="number" name="qty" value="1" min="1" max="<?= (int) $product['stock'] ?>" class="flex-1 sm:flex-none w-full sm:w-14 text-center bg-transparent text-white font-bold focus:outline-none">
+              <button type="button" onclick="var i=this.previousElementSibling; var m=+i.max; if(+i.value<m) i.value=+i.value+1;" class="px-5 sm:px-4 py-3 text-white text-lg hover:bg-white/10 transition">+</button>
             </div>
             <button type="submit"
-                    class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white text-xs md:text-sm font-bold tracking-[0.2em] uppercase shadow-2xl shadow-red-600/40 hover:-translate-y-0.5 transition">
+                    class="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white text-xs md:text-sm font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase whitespace-nowrap shadow-2xl shadow-red-600/40 hover:-translate-y-0.5 transition">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
               Add to Cart
             </button>
@@ -141,7 +141,7 @@
           ] as $b): ?>
             <div class="rounded-xl bg-white/[0.04] ring-1 ring-white/10 p-3">
               <svg class="w-4 h-4 mx-auto text-amber-300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="<?= $b[1] ?>"/></svg>
-              <div class="mt-1.5 text-[10px] tracking-[0.2em] uppercase font-bold text-white/65"><?= $b[0] ?></div>
+              <div class="mt-1.5 text-[10px] tracking-[0.1em] sm:tracking-[0.2em] uppercase font-bold text-white/65 whitespace-nowrap"><?= $b[0] ?></div>
             </div>
           <?php endforeach; ?>
         </div>
